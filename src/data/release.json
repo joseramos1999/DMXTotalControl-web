@@ -1,15 +1,25 @@
 {
-	"version": "1.1.0",
-	"tag": "v1.1.0",
-	"date": "2026-11-13",
-	"url": "https://github.com/joseramos1999/DMXTotalControl/releases/tag/v1.1.0",
+	"version": "1.2.0",
+	"tag": "v1.2.0",
+	"date": "2026-12-06",
+	"url": "https://github.com/joseramos1999/DMXTotalControl/releases/tag/v1.2.0",
 	"installer": {
-		"name": "DMXTotalControl-Setup-1.1.0.exe",
-		"size": 85423647,
-		"url": "https://github.com/joseramos1999/DMXTotalControl/releases/download/v1.1.0/DMXTotalControl-Setup-1.1.0.exe",
-		"sha256": "95a82c3232e4a6ea23f206a66a03743b20e1b814c48fd359412986e9c66734b7"
+		"name": "DMXTotalControl-Setup-1.2.0.exe",
+		"size": 90945017,
+		"url": "https://github.com/joseramos1999/DMXTotalControl/releases/download/v1.2.0/DMXTotalControl-Setup-1.2.0.exe",
+		"sha256": "cd4c346bd482243f77440b98c0277caf1ef78d201e8069d1ad64b03202d8d8c1"
 	},
 	"releases": [
+		{
+			"tag": "v1.2.0",
+			"date": "2026-12-06",
+			"prerelease": false
+		},
+		{
+			"tag": "v1.1.2",
+			"date": "2026-11-17",
+			"prerelease": false
+		},
 		{
 			"tag": "v1.1.0",
 			"date": "2026-11-13",

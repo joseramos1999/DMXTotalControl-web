@@ -70,8 +70,11 @@ const versions = (await getCollection('novedades', (e) => e.id.startsWith(`${not
 			<ol class="parts">
 				{
 					r.parts.map((p, i) => (
-						<li class="card part">
-							<span class="subtitle">{fill(r.part, { n: String(i + 1) })}</span>
+						<li class:list={['card part', { done: !!p.done }]}>
+							<span class="subtitle">
+								{fill(r.part, { n: String(i + 1) })}
+								{p.done && <span class="badge">{fill(r.done, { version: p.done })}</span>}
+							</span>
 							<h3>{p.title}</h3>
 							<p class="muted">{p.text}</p>
 							<ul>
@@ -229,6 +232,20 @@ const versions = (await getCollection('novedades', (e) => e.id.startsWith(`${not
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
+	}
+
+	.part.done {
+		border-top-color: var(--accent);
+	}
+
+	.badge {
+		margin-left: 8px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		border: 1px solid var(--accent);
+		color: var(--text);
+		letter-spacing: 0.04em;
+		white-space: nowrap;
 	}
 
 	.part h3 {
