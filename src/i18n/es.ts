@@ -67,6 +67,11 @@ const es = {
 		lead: 'Lanza escenas por grupos con un botón, programa rápido con paletas y FX, y monta tu propia pantalla de show, también en el móvil. Sin licencias, sin llaves USB y sin cuenta.',
 		manual: 'Ver el manual',
 		heroAlt: 'La página Directo de DMX Total Control: tres grupos de escenas (colores, efectos y generales) con su master',
+		stage: {
+			prompt: 'Toca una escena',
+			note: 'Simulación 3D',
+			scenes: { bluepink: 'Azul y rosa', red: 'Rojo', green: 'Verde', amber: 'Ámbar', cross: 'Cruces', wave: 'Ola', blackout: 'Blackout' },
+		},
 		proofLabel: 'Gratis de verdad',
 		proof: ['Sin licencia ni suscripción', 'Sin llave USB', 'Sin cuenta ni registro', 'Sin límite de universos', 'Código abierto'],
 		featuresEyebrow: 'Funciones',

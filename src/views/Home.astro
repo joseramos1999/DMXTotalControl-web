@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from '@astrojs/starlight/components';
+import Stage from '../components/Stage.astro';
 import Site from '../layouts/Site.astro';
 import { REPO, SEGMENTS, dict, fill, formatDate, formatSize, html, manualUrl, pageUrl, routePaths, segmentPath, url, type Lang } from '../i18n';
 import { release } from '../data/release';
@@ -49,11 +50,6 @@ const schema = {
 
 <Site lang={lang} paths={routePaths('home')} section="home" title="DMX Total Control" description={h.description} schema={schema}>
 	<section class="hero">
-		<div class="beams" aria-hidden="true">
-			<span class="beam b1"></span>
-			<span class="beam b2"></span>
-			<span class="beam b3"></span>
-		</div>
 		<div class="wrap hero-text">
 			<span class="eyebrow">{h.eyebrow}</span>
 			<h1>{h.h1a} <span class="gradient-text">{h.h1b}</span></h1>
@@ -70,6 +66,7 @@ const schema = {
 			</div>
 			<p class="meta">{meta}</p>
 		</div>
+		<Stage lang={lang} />
 		<div class="wrap">
 			<div class="shot hero-shot">
 				<Image
@@ -77,8 +74,6 @@ const schema = {
 					alt={h.heroAlt}
 					widths={[640, 960, 1280, 1440]}
 					sizes="(min-width: 1240px) 1200px, 100vw"
-					loading="eager"
-					fetchpriority="high"
 				/>
 			</div>
 		</div>
@@ -239,11 +234,12 @@ const schema = {
 	.hero {
 		position: relative;
 		overflow: hidden;
-		padding: clamp(56px, 9vw, 112px) 0 clamp(48px, 7vw, 88px);
+		padding: clamp(40px, 4vw, 64px) 0 clamp(48px, 7vw, 88px);
 	}
 
 	.hero-text {
 		position: relative;
+		z-index: 1;
 		text-align: center;
 		display: flex;
 		flex-direction: column;
@@ -276,7 +272,7 @@ const schema = {
 			0 30px 80px -20px rgba(0, 0, 0, 0.8);
 	}
 
-	/* Stage beams from the top of the hero */
+	/* Stage beams over the last section */
 	.beams {
 		position: absolute;
 		inset: 0;

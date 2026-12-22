@@ -59,6 +59,11 @@ const it: typeof es = {
 		lead: 'Avvia le scene per gruppi con un tasto, programma in fretta con palette e FX, e costruisci la tua schermata dello show, anche sul telefono. Senza licenze, senza dongle USB e senza account.',
 		manual: 'Leggi il manuale',
 		heroAlt: 'La pagina Live di DMX Total Control: tre gruppi di scene (colori, effetti e generali) con il loro master',
+		stage: {
+			prompt: 'Tocca una scena',
+			note: 'Simulazione 3D',
+			scenes: { bluepink: 'Blu e rosa', red: 'Rosso', green: 'Verde', amber: 'Ambra', cross: 'Incroci', wave: 'Onda', blackout: 'Blackout' },
+		},
 		proofLabel: 'Gratis davvero',
 		proof: ['Senza licenza né abbonamento', 'Senza dongle USB', 'Senza account né registrazione', 'Senza limite di universi', 'Open source'],
 		featuresEyebrow: 'Funzioni',

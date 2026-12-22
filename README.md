@@ -88,26 +88,13 @@ El workflow lee la dirección de Pages, así que si el dominio cambia no hay que
 
 ## Capturas
 
-Se hacen con el propio programa (`--grab`), a 1440 × 900 y con el tema oscuro, desde los shows de ejemplo de `dtc/examples`, en cada idioma (`--locale es_ES`, `en_US`, `pt_BR`, `fr_FR`, `it_IT`, `de_DE`). Para los demás idiomas se usan copias de esos shows con los nombres de las escenas traducidos (Azul → Blue, Bleu, Blau…), para que no salgan escenas en español.
+`node scripts/make-shots.mjs` las rehace todas (`src/assets/shots/<idioma>/`): 10 capturas en los 6 idiomas, a 1440 × 900 y con el tema oscuro, con el programa compilado en `dist` y los shows de ejemplo de `dtc/examples`. También se pueden pedir solo algunas: `node scripts/make-shots.mjs es,en live,fx`. Qué show y qué página lleva cada una está al principio del script, junto con los nombres de las escenas en cada idioma.
 
-```bash
-dmxtotalcontrol.exe --locale es_ES --theme dark --size 1440x900 --page 0 --grab src/assets/shots/es/live.png "Bolo pequeño.qxw"
-```
+No abre ninguna ventana y usa una copia del programa sin los plugins de red, USB y MIDI, para que no salgan direcciones ni dispositivos del ordenador. Hazlas con cada versión nueva.
 
-| Captura | Show | Opciones |
-|---|---|---|
-| `live` | Bolo pequeño | `--page 0` |
-| `mixer` | Bolo pequeño | `--page 0 --mixer` |
-| `mappings` | Bolo pequeño | `--page 0 --learn` (el modo Mapear) |
-| `show` | Bolo pequeño | `--page 1` |
-| `outputs` | Bolo pequeño | `--page 6 --play 7` (los niveles DMX con el arcoíris sonando) |
-| `fx` | Concierto con cabezas móviles | `--page 2 --select-all --fx` |
-| `program` | Concierto con cabezas móviles | `--page 2 --select-all` |
-| `scenes` | Concierto con cabezas móviles | `--page 3 --scene 0` |
-| `patch` | Concierto con cabezas móviles | `--page 4 --patch-view plan` |
-| `playbacks` | Sala con playbacks | `--page 9` |
+## El escenario de la portada
 
-No uses la vista de interfaces de Salidas (`--page 6` sin `--play`): lista las direcciones de red del ordenador.
+`src/components/Stage.astro`: los botones encienden el escenario como un grupo exclusivo del programa. Los colores son imágenes (`src/assets/stage/`) y los movimientos, vídeos cortos en bucle (`public/stage/`), que solo se descargan al usarlos. Con «menos movimiento» o «ahorro de datos» en el navegador, nada se mueve hasta que se pulsa un botón.
 
 Las imágenes para redes sociales (`public/og/<idioma>.png`, 1200 × 630) salen de la captura `live` y del titular de la portada de cada diccionario: `node scripts/make-og.mjs` las rehace.
 

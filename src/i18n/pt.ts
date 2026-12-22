@@ -59,6 +59,11 @@ const pt: typeof es = {
 		lead: 'Dispare cenas por grupos com um botão, programe rápido com paletas e FX e monte sua própria tela de show, também no celular. Sem licenças, sem chaves USB e sem conta.',
 		manual: 'Ver o manual',
 		heroAlt: 'A página Ao vivo do DMX Total Control: três grupos de cenas (cores, efeitos e gerais) com seu master',
+		stage: {
+			prompt: 'Toque em uma cena',
+			note: 'Simulação 3D',
+			scenes: { bluepink: 'Azul e rosa', red: 'Vermelho', green: 'Verde', amber: 'Âmbar', cross: 'Cruzados', wave: 'Onda', blackout: 'Blackout' },
+		},
 		proofLabel: 'Grátis de verdade',
 		proof: ['Sem licença nem assinatura', 'Sem chave USB', 'Sem conta nem cadastro', 'Sem limite de universos', 'Código aberto'],
 		featuresEyebrow: 'Funções',

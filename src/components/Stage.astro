@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { dict, type Lang } from '../i18n';
+import amber from '../assets/stage/amber.png';
+import bluepink from '../assets/stage/bluepink.png';
+import green from '../assets/stage/green.png';
+import red from '../assets/stage/red.png';
+
+interface Props {
+	lang: Lang;
+}
+
+const t = dict(Astro.props.lang).home.stage;
+
+// The stage of the home page, lit by its pads like an exclusive group of the
+// program: one scene at a time, with a crossfade. The colours are still looks
+// (images); the movements are short loops, downloaded when they are first used.
+const scenes: { key: keyof typeof t.scenes; color: string; image?: ImageMetadata; video?: string }[] = [
+	{ key: 'bluepink', color: '#d43df0', image: bluepink },
+	{ key: 'red', color: '#ff3b3b', image: red },
+	{ key: 'green', color: '#35c26b', image: green },
+	{ key: 'amber', color: '#f5b524', image: amber },
+	{ key: 'cross', color: '#22b8f0', video: '/stage/cross.mp4' },
+	{ key: 'wave', color: '#22b8f0', video: '/stage/wave.mp4' },
+	{ key: 'blackout', color: '#a6acb9' },
+];
+---
+
+<div class="stage" data-stage>
+	<div class="view" aria-hidden="true">
+		{
+			scenes.map((s, i) =>
+				s.image ? (
+					<Image
+						class:list={['look', { on: i === 0 }]}
+						data-look={s.key}
+						src={s.image}
+						alt=""
+						format="avif"
+						quality={60}
+						widths={[960, 1440, 1900]}
+						sizes="max(100vw, 960px)"
+						loading="eager"
+						fetchpriority={i === 0 ? 'high' : 'low'}
+					/>
+				) : (
+					s.video && <video class="look" data-look={s.key} data-src={s.video} muted loop playsinline preload="none" />
+				)
+			)
+		}
+	</div>
+	<div class="wrap desk">
+		<p class="prompt" id="stage-prompt">{t.prompt}</p>
+		<div class="pads" role="group" aria-labelledby="stage-prompt">
+			{
+				scenes.map((s, i) => (
+					<button type="button" class="pad" data-scene={s.key} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${s.color}`}>
+						{t.scenes[s.key]}
+					</button>
+				))
+			}
+		</div>
+		<p class="sim">{t.note}</p>
+	</div>
+</div>
+
+<script>
+	const stage = document.querySelector<HTMLElement>('[data-stage]');
+	if (stage) {
+		const pads = [...stage.querySelectorAll<HTMLButtonElement>('[data-scene]')];
+		const looks = [...stage.querySelectorAll<HTMLElement>('[data-look]')];
+		let scene = 'bluepink';
+
+		const go = async (key: string) => {
+			scene = key;
+			for (const pad of pads) pad.setAttribute('aria-pressed', String(pad.dataset.scene === key));
+			const look = looks.find((l) => l.dataset.look === key);
+			if (look instanceof HTMLVideoElement) {
+				if (!look.src) look.src = look.dataset.src!;
+				// The scene before stays lit until this one plays; a video that cannot play shows its first frame
+				await look.play().catch(() => {});
+				if (scene !== key) return look.pause();
+			}
+			for (const l of looks) l.classList.toggle('on', l === look);
+		};
+
+		for (const look of looks)
+			look.addEventListener('transitionend', () => {
+				if (look instanceof HTMLVideoElement && !look.classList.contains('on')) look.pause();
+			});
+
+		let touched = false;
+		for (const pad of pads)
+			pad.addEventListener('click', () => {
+				touched = true;
+				go(pad.dataset.scene!);
+			});
+
+		// The stage starts to move by itself, unless the visitor asked for less motion or less data
+		const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+		if (!saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+			addEventListener('load', () => setTimeout(() => !touched && go('wave'), 1800));
+	}
+</script>
+
+<style>
+	.stage {
+		position: relative;
+		margin-top: clamp(-280px, -16vw, -70px);
+	}
+
+	/* The beams reach up behind the text and fade there; the crowd ends in the page's background */
+	.view {
+		position: relative;
+		height: clamp(400px, 43vw, 800px);
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 48%, #000 84%, transparent 100%);
+		mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 48%, #000 84%, transparent 100%);
+	}
+
+	.look {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 0.6s ease;
+	}
+
+	.look.on {
+		opacity: 1;
+	}
+
+	.stage .desk {
+		position: relative;
+		margin-top: clamp(-170px, -10vw, -56px);
+		text-align: center;
+	}
+
+	.prompt {
+		margin: 0 0 12px;
+		font-weight: 650;
+		text-shadow: 0 1px 12px #000;
+	}
+
+	.pads {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.pad {
+		min-height: 56px;
+		min-width: 128px;
+		padding: 0.6em 1.1em;
+		border: 1px solid var(--line-strong);
+		border-top: 4px solid var(--c);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text);
+		font: inherit;
+		font-weight: 650;
+		line-height: 1.2;
+		cursor: pointer;
+		transition:
+			background 0.15s,
+			box-shadow 0.3s,
+			transform 0.1s;
+	}
+
+	.pad:hover {
+		background: var(--surface-2);
+	}
+
+	.pad:active {
+		transform: scale(0.96);
+	}
+
+	.pad[aria-pressed='true'] {
+		background: var(--c);
+		border-color: var(--c);
+		color: #0b0d11;
+		box-shadow: 0 0 34px -4px var(--c);
+	}
+
+	.sim {
+		margin: 14px 0 0;
+		font-size: 0.85rem;
+		color: var(--faint);
+	}
+
+	@media (max-width: 560px) {
+		.pads {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+		.pad {
+			min-width: 0;
+		}
+		.pad:last-child {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

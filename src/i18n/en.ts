@@ -59,6 +59,11 @@ const en: typeof es = {
 		lead: 'Fire scenes by groups with one button, program fast with palettes and FX, and build your own show screen, on your phone too. No licences, no USB keys, no account.',
 		manual: 'Read the manual',
 		heroAlt: 'The Live page of DMX Total Control: three scene groups (colours, effects and general) with their masters',
+		stage: {
+			prompt: 'Tap a scene',
+			note: '3D simulation',
+			scenes: { bluepink: 'Blue and pink', red: 'Red', green: 'Green', amber: 'Amber', cross: 'Crosses', wave: 'Wave', blackout: 'Blackout' },
+		},
 		proofLabel: 'Truly free',
 		proof: ['No licence or subscription', 'No USB key', 'No account', 'No universe limit', 'Open source'],
 		featuresEyebrow: 'Features',
