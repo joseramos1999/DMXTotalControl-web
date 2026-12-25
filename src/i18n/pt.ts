@@ -108,6 +108,21 @@ const pt: typeof es = {
 				alt: 'O plano 2D do patch com PAR, spots e washes',
 			},
 		},
+		next: {
+			eyebrow: 'Em breve',
+			title: 'O que vem na próxima versão',
+			lead: 'Já está feito; falta testar com mais equipamentos reais. Não tem data: sai quando estiver pronto.',
+			alt: 'A galeria de FX “No plano” da página Programar: espiral, explosão, anéis, varredura e diagonal',
+			items: [
+				{ title: 'FX pelo seu palco', text: 'Uma galeria de efeitos que percorrem o plano conforme a posição de cada fixture: espiral, explosão, anéis, varredura, diagonal…' },
+				{ title: 'Desfazer, também ao programar', text: 'Em Programar, nos editores, no SHOW e no Patch: um passo atrás e você continua.' },
+				{ title: 'A luz segue a música', text: 'O tempo vem da música, de um relógio MIDI ou do programa do DJ (OS2L), e os graves, médios e agudos movem o que você escolher.' },
+				{ title: 'Patch para montagens grandes', text: 'Clonar fixtures com a programação, mudar de modelo sem perdê-la, altura e vista de frente, folha de patch em PDF e MVR de ida e volta.' },
+				{ title: 'Cego com pré-visualização', text: 'Prepare o que vem depois sem mexer no que está saindo, vendo tudo no plano. E corrija o que está tocando, sabendo de onde vem cada valor.' },
+				{ title: 'Conectado com tudo', text: 'Várias saídas por universo, OSC e MIDI para outros programas, timecode LTC e Art-Net, e o celular para focar do palco.' },
+			],
+			more: 'Tudo o que vem aí, no roadmap',
+		},
 		whoEyebrow: 'Para quem',
 		whoTitle: 'Para quem faz luz de verdade',
 		hwEyebrow: 'Hardware',
@@ -638,12 +653,13 @@ const pt: typeof es = {
 			},
 			{
 				title: 'Agora',
-				subtitle: 'Versão 1.3 e os FX',
+				subtitle: 'A próxima versão',
 				items: [
+					'As partes 3 a 6 do plano, já feitas: falta testá-las com equipamentos reais e ajustar o que aparecer',
 					'Testar e ajustar com mais equipamentos reais: interfaces DMX USB Enttec Pro e DMXKing, nós Art-Net e sACN, a APC40 mkII, o timecode MIDI e os celulares pelo Wi-Fi',
 					'Um assistente que detecte as interfaces conectadas e um teste de saída',
 					'RDM: descobrir os fixtures conectados, ver o modelo e o modo deles e mudar o endereço pelo programa, com uma interface que suporte isso',
-					'Os FX ao vivo: seu tamanho, sua fase e sua velocidade com faders, mapeamentos e dials do SHOW',
+					'Entrar em uma sessão do Ableton Link, com um programa ponte à parte',
 					'Pads coloridos também em outros controladores MIDI com LEDs coloridos',
 				],
 			},
@@ -651,9 +667,10 @@ const pt: typeof es = {
 		planEyebrow: 'Depois',
 		planTitle: 'O plano, em sete partes',
 		planLead:
-			'Funções novas, na ordem em que convém fazê-las. A parte 1 saiu na 1.1.2 e a parte 2 na 1.2; as outras, ainda não. Cada parte pode sair como uma versão ao ser concluída, e a 1.3 continua em paralelo, conforme o equipamento disponível para testar. O plano pode mudar com o que vocês nos contarem.',
+			'Funções novas, na ordem em que convém fazê-las. A parte 1 saiu na 1.1.2 e a parte 2 na 1.2. As partes 3 a 6 já estão feitas e saem na próxima versão, quando forem testadas com mais equipamentos reais. A 7, ainda não. O plano pode mudar com o que vocês nos contarem.',
 		part: 'Parte {n}',
 		done: 'Feita na {version}',
+		doneNext: 'Na próxima versão',
 		parts: [
 			{
 				title: 'Segurança ao vivo',
@@ -683,11 +700,12 @@ const pt: typeof es = {
 			{
 				title: 'Ao vivo: controladores, ritmo e telas',
 				text: 'Mais mãos no ao vivo e a luz mais colada na música.',
+				done: 'next',
 				items: [
 					'Shift e bancos na APC mini mk2: mais grupos e mais cenas com os mesmos pads',
 					'Trazer mapeamentos, páginas do SHOW e paletas de outro show, e modelos de controlador próprios',
 					'Um tap que marca o “1” e o BPM com decimais',
-					'O tempo vindo de fora: ouvindo a música, por clock MIDI ou do programa do DJ pela rede (OS2L)',
+					'O tempo vindo de fora: ouvindo a música, por relógio MIDI ou do programa do DJ pela rede (OS2L)',
 					'Luz que segue a música por bandas: graves, médios, agudos e volume',
 					'Macros de FX na hora sobre um grupo de fixtures, no BPM do show',
 					'O SHOW e outras vistas em uma segunda janela, no segundo monitor',
@@ -696,6 +714,7 @@ const pt: typeof es = {
 			{
 				title: 'Patch e plano',
 				text: 'Montagens grandes, mais rápidas de patchear e de manter.',
+				done: 'next',
 				items: [
 					'Buscar no Patch e em toda a biblioteca de fixtures',
 					'Folha de patch em PDF e CSV, com as chaves DIP',
@@ -710,6 +729,7 @@ const pt: typeof es = {
 			{
 				title: 'Programação',
 				text: 'Programar mais rápido e corrigir sem medo.',
+				done: 'next',
 				items: [
 					'Desfazer em Programar e nos editores',
 					'Tempo de fade no programador e nas paletas',
@@ -725,6 +745,7 @@ const pt: typeof es = {
 			{
 				title: 'Conexões e rede',
 				text: 'Trabalhar com o vídeo, o visualizador e o resto do equipamento.',
+				done: 'next',
 				items: [
 					'Várias saídas por universo: a interface DMX USB, o visualizador e o vídeo ao mesmo tempo, com ajustes de Art-Net e sACN',
 					'OSC e MIDI com o app de vídeo, nos dois sentidos',

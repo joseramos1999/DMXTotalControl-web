@@ -70,10 +70,10 @@ const versions = (await getCollection('novedades', (e) => e.id.startsWith(`${not
 			<ol class="parts">
 				{
 					r.parts.map((p, i) => (
-						<li class:list={['card part', { done: !!p.done }]}>
+						<li class:list={['card part', { done: !!p.done, next: p.done === 'next' }]}>
 							<span class="subtitle">
 								{fill(r.part, { n: String(i + 1) })}
-								{p.done && <span class="badge">{fill(r.done, { version: p.done })}</span>}
+								{p.done && <span class="badge">{p.done === 'next' ? r.doneNext : fill(r.done, { version: p.done })}</span>}
 							</span>
 							<h3>{p.title}</h3>
 							<p class="muted">{p.text}</p>
@@ -238,8 +238,18 @@ const versions = (await getCollection('novedades', (e) => e.id.startsWith(`${not
 		border-top-color: var(--accent);
 	}
 
+	.part.next {
+		--accent: var(--purple);
+	}
+
+	.part .subtitle {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+	}
+
 	.badge {
-		margin-left: 8px;
 		padding: 2px 8px;
 		border-radius: 999px;
 		border: 1px solid var(--accent);

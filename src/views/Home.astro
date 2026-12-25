@@ -119,6 +119,30 @@ const schema = {
 			<div class="actions start">
 				<a class="btn btn-ghost" href={pageUrl('features', lang)}>{h.allFeatures} <Icon name="right-arrow" size="1em" /></a>
 			</div>
+
+			<section class="next" aria-labelledby="next">
+				<div class="next-head">
+					<div>
+						<span class="eyebrow">{h.next.eyebrow}</span>
+						<h2 id="next">{h.next.title}</h2>
+						<p class="lead">{h.next.lead}</p>
+						<a class="btn btn-ghost" href={pageUrl('roadmap', lang)}>{h.next.more} <Icon name="right-arrow" size="1em" /></a>
+					</div>
+					<div class="shot">
+						<Image src={shot(lang, 'fxplan')} alt={h.next.alt} widths={[480, 800, 1100]} sizes="(min-width: 1040px) 620px, 100vw" />
+					</div>
+				</div>
+				<ul class="next-items">
+					{
+						h.next.items.map((n) => (
+							<li>
+								<h3>{n.title}</h3>
+								<p class="muted">{n.text}</p>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 		</div>
 	</section>
 
@@ -410,6 +434,48 @@ const schema = {
 
 	.more:hover {
 		text-decoration: underline;
+	}
+
+	/* The next version: a panel of its own, so it does not read as something to download today */
+	.next {
+		margin-top: clamp(56px, 8vw, 96px);
+		padding: clamp(24px, 4vw, 48px);
+		border: 1px solid var(--line-strong);
+		border-top: 3px solid var(--purple);
+		border-radius: 16px;
+		background: var(--bg-raised);
+	}
+
+	.next-head {
+		display: grid;
+		gap: 32px;
+		align-items: center;
+	}
+
+	@media (min-width: 1040px) {
+		.next-head {
+			grid-template-columns: 1fr 1fr;
+			gap: 48px;
+		}
+	}
+
+	.next-items {
+		list-style: none;
+		margin: clamp(32px, 4vw, 48px) 0 0;
+		padding: 0;
+		display: grid;
+		gap: 28px 40px;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	}
+
+	.next-items h3 {
+		font-size: 1.1rem;
+		margin: 0 0 6px;
+	}
+
+	.next-items p {
+		margin: 0;
+		font-size: 0.97rem;
 	}
 
 	.alt {

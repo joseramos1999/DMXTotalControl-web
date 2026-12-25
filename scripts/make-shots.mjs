@@ -19,6 +19,8 @@ const qtPlatforms = process.env.QT_PLATFORMS ?? 'C:/msys64/mingw64/share/qt6/plu
 const GIG = 'Bolo pequeño';
 const CONCERT = 'Concierto con cabezas móviles';
 const CLUB = 'Sala con playbacks';
+// Where the «En el plano» button of the FX macros falls in each language
+const ON_PLAN = { es: '1170,366', en: '1371,337', pt: '1374,337', fr: '1170,366', it: '1173,366', de: '1181,366' };
 const SHOTS = {
 	live: [GIG, '--page', '0'],
 	mixer: [GIG, '--page', '0', '--mixer'],
@@ -26,6 +28,7 @@ const SHOTS = {
 	show: [GIG, '--page', '1'],
 	outputs: [GIG, '--page', '6', '--play', '7'],
 	fx: [CONCERT, '--page', '2', '--select-all', '--fx'],
+	fxplan: [CONCERT, '--page', '2', '--select-all', '--fx', '--keys', (lang) => `wait:900;click:546,297;wait:300;click:${ON_PLAN[lang]};wait:700;move:1438,898`],
 	program: [CONCERT, '--page', '2', '--select-all'],
 	scenes: [CONCERT, '--page', '3', '--scene', '0'],
 	patch: [CONCERT, '--page', '4', '--patch-view', 'plan'],
@@ -130,7 +133,7 @@ try {
 			rmSync(png, { force: true });
 			spawnSync(
 				path.join(work, 'app/dmxtotalcontrol.exe'),
-				['--locale', LOCALES[lang], '--theme', 'dark', '--size', '1440x900', '--grab-after', '2600', '--keys', 'move:1438,898', '--grab', png, ...options, file],
+				['--locale', LOCALES[lang], '--theme', 'dark', '--size', '1440x900', '--grab-after', '2600', '--keys', 'move:1438,898', '--grab', png, ...options.map((o) => (typeof o === 'function' ? o(lang) : o)), file],
 				{
 					cwd: work,
 					timeout: 60_000,

@@ -108,6 +108,21 @@ const en: typeof es = {
 				alt: 'The 2D plan of the patch with PARs, spots and washes',
 			},
 		},
+		next: {
+			eyebrow: 'Coming soon',
+			title: 'What’s in the next version',
+			lead: 'It’s built; it still needs testing with more real gear. There’s no date: it ships when it’s ready.',
+			alt: 'The “On the plan” FX gallery on the Program page: spiral, burst, rings, sweep and diagonal',
+			items: [
+				{ title: 'FX across your stage', text: 'A gallery of effects that travel over the plan based on where each fixture is: spiral, burst, rings, sweep, diagonal…' },
+				{ title: 'Undo while programming too', text: 'In Program, in the editors, in the SHOW and in the Patch: one step back and carry on.' },
+				{ title: 'Light that follows the music', text: 'The tempo comes from the music, a MIDI clock or the DJ software (OS2L), and bass, mids and highs drive whatever you choose.' },
+				{ title: 'A Patch for big rigs', text: 'Clone fixtures with their programming, change model without losing it, height and front view, patch sheet in PDF, and MVR in and out.' },
+				{ title: 'Blind with a preview', text: 'Prepare what’s next without touching the output, watching it on the plan. And fix what’s playing, knowing where each value comes from.' },
+				{ title: 'Connected to everything', text: 'Several outputs per universe, OSC and MIDI to other programs, LTC and Art-Net timecode, and your phone to focus from the stage.' },
+			],
+			more: 'Everything that’s coming, on the roadmap',
+		},
 		whoEyebrow: 'Who it’s for',
 		whoTitle: 'For people who light real shows',
 		hwEyebrow: 'Hardware',
@@ -638,12 +653,13 @@ const en: typeof es = {
 			},
 			{
 				title: 'Now',
-				subtitle: 'Version 1.3 and the FX',
+				subtitle: 'The next version',
 				items: [
+					'Parts 3 to 6 of the plan, already built: what’s left is testing them with real gear and polishing what comes up',
 					'Testing and tuning with more real gear: Enttec Pro and DMXKing USB DMX interfaces, Art-Net and sACN nodes, the APC40 mkII, MIDI timecode and phones over wifi',
 					'A wizard that detects the connected interfaces, and an output test',
 					'RDM: discover the connected fixtures, see their model and mode and change their address from the program, with an interface that supports it',
-					'FX live: their size, phase and speed with faders, mappings and SHOW dials',
+					'Joining an Ableton Link session, through a separate bridge program',
 					'Colour pads on other MIDI controllers with colour LEDs too',
 				],
 			},
@@ -651,9 +667,10 @@ const en: typeof es = {
 		planEyebrow: 'Next',
 		planTitle: 'The plan, in seven parts',
 		planLead:
-			'New features, in the order it makes sense to build them. Part 1 shipped in 1.1.2 and part 2 in 1.2; the rest, not yet. Each part can ship as a version when it is finished, and 1.3 carries on alongside, depending on the gear available for testing. The plan may change with what you tell us.',
+			'New features, in the order it makes sense to build them. Part 1 shipped in 1.1.2 and part 2 in 1.2. Parts 3 to 6 are built and will ship in the next version, once they’ve been tested with more real gear. Part 7, not yet. The plan may change with what you tell us.',
 		part: 'Part {n}',
 		done: 'Done in {version}',
+		doneNext: 'In the next version',
 		parts: [
 			{
 				title: 'Live safety',
@@ -683,6 +700,7 @@ const en: typeof es = {
 			{
 				title: 'Live: controllers, rhythm and screens',
 				text: 'More hands on the show and light that sticks closer to the music.',
+				done: 'next',
 				items: [
 					'Shift and banks on the APC mini mk2: more groups and more scenes with the same pads',
 					'Bring in mappings, SHOW pages and palettes from another show, and your own controller templates',
@@ -696,6 +714,7 @@ const en: typeof es = {
 			{
 				title: 'Patch and plan',
 				text: 'Big rigs, quicker to patch and to maintain.',
+				done: 'next',
 				items: [
 					'Search in the Patch and across the whole fixture library',
 					'Patch sheet in PDF and CSV, with the DIP switches',
@@ -710,6 +729,7 @@ const en: typeof es = {
 			{
 				title: 'Programming',
 				text: 'Program faster and fix things without fear.',
+				done: 'next',
 				items: [
 					'Undo in Program and in the editors',
 					'Fade time in the programmer and in palettes',
@@ -725,6 +745,7 @@ const en: typeof es = {
 			{
 				title: 'Connections and networking',
 				text: 'Working with video, the visualiser and the rest of the gear.',
+				done: 'next',
 				items: [
 					'Several outputs per universe: the USB DMX interface, the visualiser and video at once, with Art-Net and sACN settings',
 					'OSC and MIDI with the video app, both ways',

@@ -116,6 +116,21 @@ const es = {
 				alt: 'El plano 2D del patch con PAR, spots y washes',
 			},
 		},
+		next: {
+			eyebrow: 'Próximamente',
+			title: 'Lo que trae la próxima versión',
+			lead: 'Ya está hecho; falta probarlo con más equipos reales. No tiene fecha: sale cuando esté listo.',
+			alt: 'La galería de FX «En el plano» de la página Programar: espiral, explosión, anillos, barrido y diagonal',
+			items: [
+				{ title: 'FX sobre tu escenario', text: 'Una galería de efectos que recorren el plano según dónde está cada fixture: espiral, explosión, anillos, barrido, diagonal…' },
+				{ title: 'Deshacer, también al programar', text: 'En Programar, en los editores, en el SHOW y en el Patch: un paso atrás y sigues.' },
+				{ title: 'La luz sigue la música', text: 'El tempo sale de la música, de un reloj MIDI o del programa del DJ (OS2L), y los graves, medios y agudos mueven lo que tú elijas.' },
+				{ title: 'Patch para montajes grandes', text: 'Clonar fixtures con su programación, cambiar de modelo sin perderla, altura y vista de frente, hoja de patch en PDF y MVR de ida y vuelta.' },
+				{ title: 'Ciego con vista previa', text: 'Prepara lo siguiente sin tocar lo que sale, viéndolo en el plano. Y corrige lo que suena sabiendo de dónde viene cada valor.' },
+				{ title: 'Conectado con todo', text: 'Varias salidas por universo, OSC y MIDI hacia otros programas, timecode LTC y Art-Net, y el móvil para enfocar desde el escenario.' },
+			],
+			more: 'Todo lo que viene, en la hoja de ruta',
+		},
 		whoEyebrow: 'Para quién',
 		whoTitle: 'Para quien hace luces de verdad',
 		hwEyebrow: 'Hardware',
@@ -297,7 +312,7 @@ const es = {
 					'Dimmer, color, posición, gobo, haz y foco por pestañas, con los presets de cada fixture y una rejilla XY de 16 bits',
 					'Paletas de color, posición y más, o de todo a la vez, también con abanico, que las escenas y sus pasos siguen por referencia',
 					'Línea de comandos con teclado en pantalla: «1 THRU 8 @ FULL»',
-					'FX por parámetro con forma, tamaño, sentido, desfase y retardo por luminaria, y el timing en un clic: a la vez, ola, pares e impares, persecución, aleatorio…',
+					'FX por parámetro con forma, tamaño, sentido, desfase y retardo por fixture, y el timing en un clic: a la vez, ola, pares e impares, persecución, aleatorio…',
 					'Más de 50 macros de FX (círculo, ocho, diamante, ola de dimmer, arcoíris…) en un navegador con buscador, favoritas y vista previa, y tus macros en un archivo para llevarlas a otro ordenador',
 					'Abanicos, modo ciego, resaltar y localizar, Beam On, Beam Off y Centrar',
 					'Snapshots para guardar en una escena lo que suena',
@@ -646,12 +661,13 @@ const es = {
 			},
 			{
 				title: 'Ahora',
-				subtitle: 'Versión 1.3 y los FX',
+				subtitle: 'La próxima versión',
 				items: [
+					'Las partes 3 a 6 del plan, ya hechas: queda probarlas con equipos reales y pulir lo que salga',
 					'Probar y ajustar con más equipos reales: interfaces DMX USB Enttec Pro y DMXKing, nodos Art-Net y sACN, la APC40 mkII, el timecode MIDI y los móviles por wifi',
 					'Un asistente que detecte las interfaces conectadas y una prueba de salida',
 					'RDM: descubrir los fixtures conectados, ver su modelo y su modo y cambiarles la dirección desde el programa, con una interfaz que lo admita',
-					'Los FX en directo: su tamaño, su fase y su velocidad con faders, mapeos y diales del SHOW',
+					'Unirse a una sesión de Ableton Link, con un programa puente aparte',
 					'Pads de color también en otros controladores MIDI con LEDs de color',
 				],
 			},
@@ -659,9 +675,10 @@ const es = {
 		planEyebrow: 'Después',
 		planTitle: 'El plan, en siete partes',
 		planLead:
-			'Funciones nuevas, en el orden en que conviene hacerlas. La parte 1 salió en la 1.1.2 y la parte 2 en la 1.2; las demás, todavía no. Cada parte puede salir como una versión al terminarla, y la 1.3 sigue en paralelo, según el equipo que haya para probar. El plan puede cambiar con lo que nos contéis.',
+			'Funciones nuevas, en el orden en que conviene hacerlas. La parte 1 salió en la 1.1.2 y la parte 2 en la 1.2. Las partes 3 a 6 ya están hechas y salen en la próxima versión, cuando se prueben con más equipos reales. La 7, todavía no. El plan puede cambiar con lo que nos contéis.',
 		part: 'Parte {n}',
 		done: 'Hecha en la {version}',
+		doneNext: 'En la próxima versión',
 		parts: [
 			{
 				title: 'Seguridad en el directo',
@@ -691,6 +708,7 @@ const es = {
 			{
 				title: 'Directo: controladores, ritmo y pantallas',
 				text: 'Más manos en el directo y la luz más pegada a la música.',
+				done: 'next',
 				items: [
 					'Shift y bancos en la APC mini mk2: más grupos y más escenas con los mismos pads',
 					'Traer mapeos, páginas del SHOW y paletas de otro show, y plantillas de controlador propias',
@@ -704,6 +722,7 @@ const es = {
 			{
 				title: 'Patch y plano',
 				text: 'Montajes grandes, más rápidos de patchear y de mantener.',
+				done: 'next',
 				items: [
 					'Buscar en el Patch y en toda la biblioteca de fixtures',
 					'Hoja de patch en PDF y CSV, con los interruptores DIP',
@@ -718,6 +737,7 @@ const es = {
 			{
 				title: 'Programación',
 				text: 'Programar más rápido y corregir sin miedo.',
+				done: 'next',
 				items: [
 					'Deshacer en Programar y en los editores',
 					'Tiempo de fundido en el programador y en las paletas',
@@ -733,6 +753,7 @@ const es = {
 			{
 				title: 'Conexiones y red',
 				text: 'Trabajar con el vídeo, el visualizador y el resto del equipo.',
+				done: 'next',
 				items: [
 					'Varias salidas por universo: la interfaz DMX USB, el visualizador y el vídeo a la vez, con ajustes de Art-Net y sACN',
 					'OSC y MIDI con la app de vídeo, en los dos sentidos',

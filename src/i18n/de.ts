@@ -108,6 +108,21 @@ const de: typeof es = {
 				alt: 'Der 2D-Plan im Patch mit PARs, Spots und Washes',
 			},
 		},
+		next: {
+			eyebrow: 'Demnächst',
+			title: 'Das bringt die nächste Version',
+			lead: 'Es ist fertig, muss aber noch mit mehr echter Hardware getestet werden. Einen Termin gibt es nicht: Sie erscheint, wenn sie so weit ist.',
+			alt: 'Die FX-Galerie „Auf dem Plan“ auf der Seite Programmieren: Spirale, Explosion, Ringe, Schwenk und Diagonale',
+			items: [
+				{ title: 'FX quer über Ihre Bühne', text: 'Eine Galerie von Effekten, die über den Plan laufen, je nachdem, wo jedes Fixture steht: Spirale, Explosion, Ringe, Schwenk, Diagonale…' },
+				{ title: 'Rückgängig, auch beim Programmieren', text: 'In Programmieren, in den Editoren, in der SHOW und im Patch: einen Schritt zurück und weiter.' },
+				{ title: 'Das Licht folgt der Musik', text: 'Das Tempo kommt aus der Musik, von einer MIDI-Clock oder aus der DJ-Software (OS2L), und Bässe, Mitten und Höhen steuern, was Sie wählen.' },
+				{ title: 'Ein Patch für große Aufbauten', text: 'Fixtures mit ihrer Programmierung klonen, das Modell wechseln, ohne sie zu verlieren, Höhe und Frontansicht, Patch-Liste als PDF und MVR in beide Richtungen.' },
+				{ title: 'Blind mit Vorschau', text: 'Bereiten Sie das Nächste vor, ohne den Ausgang zu berühren, und sehen Sie es im Plan. Und korrigieren Sie, was gerade läuft, mit Blick auf die Herkunft jedes Werts.' },
+				{ title: 'Mit allem verbunden', text: 'Mehrere Ausgänge pro Universum, OSC und MIDI an andere Programme, LTC- und Art-Net-Timecode und das Smartphone zum Einleuchten von der Bühne aus.' },
+			],
+			more: 'Alles, was kommt, in der Roadmap',
+		},
 		whoEyebrow: 'Für wen',
 		whoTitle: 'Für alle, die wirklich Licht machen',
 		hwEyebrow: 'Hardware',
@@ -638,12 +653,13 @@ const de: typeof es = {
 			},
 			{
 				title: 'Jetzt',
-				subtitle: 'Version 1.3 und die FX',
+				subtitle: 'Die nächste Version',
 				items: [
+					'Die Teile 3 bis 6 des Plans, bereits fertig: Es fehlen noch Tests mit echter Hardware und der Feinschliff',
 					'Mit mehr echter Hardware testen und anpassen: die DMX-USB-Interfaces Enttec Pro und DMXKing, Art-Net- und sACN-Nodes, die APC40 mkII, MIDI-Timecode und Smartphones per WLAN',
 					'Ein Assistent, der angeschlossene Interfaces erkennt, und ein Ausgangstest',
 					'RDM: angeschlossene Fixtures finden, Modell und Modus sehen und die Adresse direkt im Programm ändern, mit einem Interface, das es unterstützt',
-					'Die FX im Live-Betrieb: Größe, Phase und Tempo mit Fadern, Zuordnungen und Drehreglern der SHOW',
+					'Einer Ableton-Link-Session beitreten, über ein separates Brückenprogramm',
 					'Farbige Pads auch auf anderen MIDI-Controllern mit farbigen LEDs',
 				],
 			},
@@ -651,9 +667,10 @@ const de: typeof es = {
 		planEyebrow: 'Danach',
 		planTitle: 'Der Plan in sieben Teilen',
 		planLead:
-			'Neue Funktionen, in der Reihenfolge, in der sie am meisten Sinn ergeben. Teil 1 erschien in 1.1.2 und Teil 2 in 1.2; die übrigen noch nicht. Jeder Teil kann nach seinem Abschluss als eigene Version erscheinen, und 1.3 läuft parallel weiter, je nachdem, welche Hardware zum Testen da ist. Der Plan kann sich mit Ihren Rückmeldungen ändern.',
+			'Neue Funktionen, in der Reihenfolge, in der sie am meisten Sinn ergeben. Teil 1 erschien in 1.1.2 und Teil 2 in 1.2. Die Teile 3 bis 6 sind fertig und kommen mit der nächsten Version, sobald sie mit mehr echter Hardware getestet sind. Teil 7 noch nicht. Der Plan kann sich mit Ihren Rückmeldungen ändern.',
 		part: 'Teil {n}',
 		done: 'Fertig in {version}',
+		doneNext: 'In der nächsten Version',
 		parts: [
 			{
 				title: 'Sicherheit im Live-Betrieb',
@@ -683,6 +700,7 @@ const de: typeof es = {
 			{
 				title: 'Live: Controller, Rhythmus und Bildschirme',
 				text: 'Mehr Hände im Live-Betrieb und Licht, das enger an der Musik bleibt.',
+				done: 'next',
 				items: [
 					'Shift und Bänke auf der APC mini mk2: mehr Gruppen und mehr Szenen mit denselben Pads',
 					'Zuordnungen, SHOW-Seiten und Paletten aus einer anderen Show übernehmen, und eigene Controller-Vorlagen',
@@ -696,6 +714,7 @@ const de: typeof es = {
 			{
 				title: 'Patch und Plan',
 				text: 'Große Aufbauten, schneller gepatcht und leichter zu pflegen.',
+				done: 'next',
 				items: [
 					'Suche im Patch und in der gesamten Fixture-Bibliothek',
 					'Patch-Liste als PDF und CSV, mit den DIP-Schaltern',
@@ -710,6 +729,7 @@ const de: typeof es = {
 			{
 				title: 'Programmierung',
 				text: 'Schneller programmieren und ohne Angst korrigieren.',
+				done: 'next',
 				items: [
 					'Rückgängig in Programmieren und in den Editoren',
 					'Überblendzeit im Programmer und in den Paletten',
@@ -725,6 +745,7 @@ const de: typeof es = {
 			{
 				title: 'Verbindungen und Netzwerk',
 				text: 'Zusammenarbeit mit Video, Visualizer und dem Rest der Technik.',
+				done: 'next',
 				items: [
 					'Mehrere Ausgänge pro Universum: DMX-USB-Interface, Visualizer und Video gleichzeitig, mit Einstellungen für Art-Net und sACN',
 					'OSC und MIDI mit der Video-Software, in beide Richtungen',
